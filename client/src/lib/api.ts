@@ -1,6 +1,25 @@
 import type { ApiResponse } from '@shared/types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '0.0.0.0', '[::1]']);
+
+// A loopback base URL (injected by local dev tooling) is unreachable from a remote
+// browser such as a hosted preview, so fall back to same-origin requests, which the
+// /api rewrite routes to the server service.
+function resolveApiBaseUrl(): string {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return '';
+  try {
+    const target = new URL(raw);
+    const pageIsLoopback = LOOPBACK_HOSTS.has(window.location.hostname);
+    if (LOOPBACK_HOSTS.has(target.hostname) && !pageIsLoopback) return '';
+    if (target.origin === window.location.origin) return '';
+    return raw;
+  } catch {
+    return raw;
+  }
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 export class ApiError extends Error {
   status: number;
