@@ -74,3 +74,7 @@ export function createApp() {
 
   return app;
 }
+
+// Vercel's Express runtime loads this module and requires the app as the default export.
+const app = createApp();
+export default app;

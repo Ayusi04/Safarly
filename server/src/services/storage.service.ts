@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import type {
@@ -14,7 +15,10 @@ import type {
 import { isFirebaseAdminConfigured } from '../config/env.js';
 import { getAdminDb } from '../config/firebase.js';
 
-const LOCAL_DATA_FILE = path.resolve(process.cwd(), '.safarly-data.json');
+// Serverless deployments have a read-only filesystem except for /tmp.
+const LOCAL_DATA_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), '.safarly-data.json')
+  : path.resolve(process.cwd(), '.safarly-data.json');
 
 interface LocalStoreSchema {
   profiles: Record<string, UserProfile>;
@@ -85,11 +89,17 @@ async function useFirestoreSafely<T>(
   } catch (err) {
     const code = typeof err === 'object' && err !== null && 'code' in err ? (err as { code: unknown }).code : undefined;
     const message = err instanceof Error ? err.message : String(err);
+    // 5 NOT_FOUND (Firestore database not created), 7 PERMISSION_DENIED, 16 UNAUTHENTICATED
     if (
+      code === 5 ||
       code === 7 ||
+      code === 16 ||
       message.includes('PERMISSION_DENIED') ||
-      message.includes('Could not load the default credentials')
+      message.includes('UNAUTHENTICATED') ||
+      message.includes('Could not load the default credentials') ||
+      message.includes('Failed to parse private key')
     ) {
+      console.warn('Firestore unavailable, using local fallback store:', message);
       return fallbackFn();
     }
     throw err;
