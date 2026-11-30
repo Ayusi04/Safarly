@@ -1,0 +1,8 @@
+{
+  "name": "Safarly",
+  "description": "Discover More. Travel Smarter. Go Safarly. Free AI-first domestic travel companion for exploring and planning trips across India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

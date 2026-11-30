@@ -1,0 +1,24 @@
+{
+  "name": "safarly",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Safarly — AI-first domestic travel companion for India",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run build --prefix client && npm run dev --prefix server",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "typecheck": "npm run typecheck --prefix client && npm run typecheck --prefix server",
+    "start": "node server/dist/server/src/server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@types/leaflet": "^1.9.23",
+    "leaflet": "^1.9.4"
+  }
+}

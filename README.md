@@ -1,11 +1,31 @@
-<div align="center">
+# Safarly
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+> **Discover more. Spend smarter. Travel better.**
 
-  <h1>Built with AI Studio</h2>
+Safarly is an AI-first travel companion focused on budget-conscious domestic travel within India.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Project Documentation
+- [Product Requirements (PRD)](./docs/PROJECT_REQUIREMENTS.md)
+- [Technical Architecture](./docs/TECHNICAL_ARCHITECTURE.md)
+- [Database Schema](./docs/DATABASE_SCHEMA.md)
+- [Development Roadmap](./docs/DEVELOPMENT_ROADMAP.md)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Folder Structure
+- `client/` — React + Vite + TypeScript + Tailwind CSS frontend
+- `server/` — Node.js + Express + TypeScript + Zod backend API
+- `shared/` — Shared TypeScript interfaces used by both client and server
+- `docs/` — Architecture, requirements, database schema, and roadmap
 
-</div>
+## Local Development
+
+1. Copy `.env.example` to create your local environment files (`server/.env` and `client/.env`).
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start both frontend and backend in development mode:
+   ```bash
+   npm run dev
+   ```
+   - Frontend: `http://localhost:5173`
+   - Backend API: `http://localhost:5000` (proxied automatically via `/api`)
