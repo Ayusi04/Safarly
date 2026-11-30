@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type } from '@google/genai';
+import { generateText, jsonSchema, Output } from 'ai';
 import crypto from 'node:crypto';
 import { z } from 'zod';
 import type {
@@ -29,23 +30,73 @@ import {
 } from '../utils/geo.js';
 
 const GEMINI_MODEL = 'gemini-4-hydrogen';
+const AI_GATEWAY_MODEL = `google/${GEMINI_MODEL}`;
 
-function getGeminiClient(): GoogleGenAI {
-  if (!isGeminiConfigured) {
-    throw new AppError(
-      'Gemini AI is not configured on this server (missing GEMINI_API_KEY). Add GEMINI_API_KEY in your server environment to generate AI itineraries.',
-      503,
-      'AI_NOT_CONFIGURED',
-    );
+type GeminiResponseSchema = Record<string, unknown>;
+
+interface StructuredAiClient {
+  generateJson(prompt: string, responseSchema: GeminiResponseSchema): Promise<{ text: string }>;
+}
+
+// Converts Gemini's OpenAPI-style schema (uppercase types, `nullable`) to standard JSON Schema.
+function geminiSchemaToJsonSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(geminiSchemaToJsonSchema);
+  if (!schema || typeof schema !== 'object') return schema;
+  const source = schema as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(source)) {
+    if (key === 'type' && typeof value === 'string') {
+      out.type = value.toLowerCase();
+    } else if (key === 'nullable' || key === 'propertyOrdering') {
+      continue;
+    } else {
+      out[key] = geminiSchemaToJsonSchema(value);
+    }
   }
-  return new GoogleGenAI({
-    apiKey: env.GEMINI_API_KEY,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
+  if (source.nullable === true && typeof out.type === 'string') {
+    out.type = [out.type, 'null'];
+  }
+  return out;
+}
+
+function getGeminiClient(): StructuredAiClient {
+  if (isGeminiConfigured) {
+    const genai = new GoogleGenAI({
+      apiKey: env.GEMINI_API_KEY,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
       },
+    });
+    return {
+      async generateJson(prompt, responseSchema) {
+        const response = await genai.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: prompt,
+          config: { responseMimeType: 'application/json', responseSchema },
+        });
+        return { text: response.text ?? '' };
+      },
+    };
+  }
+
+  // No direct key: use Vercel AI Gateway, authenticated automatically via OIDC on Vercel.
+  return {
+    async generateJson(prompt, responseSchema) {
+      const schema = jsonSchema<unknown>(
+        geminiSchemaToJsonSchema(responseSchema) as Parameters<typeof jsonSchema>[0],
+        // Zod schemas downstream do the lenient validation and normalization.
+        { validate: (value) => ({ success: true, value }) },
+      );
+      const { output } = await generateText({
+        model: AI_GATEWAY_MODEL,
+        prompt,
+        output: Output.object({ schema }),
+      });
+      return { text: JSON.stringify(output) };
     },
-  });
+  };
 }
 
 function normalizePlaceKey(value: string): string {
@@ -195,6 +246,17 @@ function classifyGeminiError(err: unknown): {
       ? Number((err as { status: unknown }).status)
       : undefined;
 
+  if (/customer_verification_required|valid credit card/i.test(msg)) {
+    return {
+      retryable: false,
+      appError: new AppError(
+        'AI trip generation is paused: the Vercel AI Gateway for this project needs a credit card on file to unlock its free credits. Add one in your Vercel team settings under AI Gateway.',
+        503,
+        'AI_GATEWAY_BILLING_REQUIRED',
+      ),
+    };
+  }
+
   if (
     status === 401 ||
     status === 403 ||
@@ -203,7 +265,9 @@ function classifyGeminiError(err: unknown): {
     return {
       retryable: false,
       appError: new AppError(
-        'Gemini AI authentication failed on the server. Verify GEMINI_API_KEY configuration.',
+        isGeminiConfigured
+          ? 'Gemini AI authentication failed on the server. Verify GEMINI_API_KEY configuration.'
+          : 'AI Gateway authentication failed on the server. Verify the Vercel AI Gateway is enabled for this project.',
         502,
         'AI_AUTH_ERROR',
       ),
@@ -841,14 +905,7 @@ CRITICAL HONESTY & QUALITY RULES:
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await callGeminiWithTimeout(
-        ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents: prompt,
-          config: {
-            responseMimeType: 'application/json',
-            responseSchema: TRIP_RESPONSE_SCHEMA,
-          },
-        }),
+        ai.generateJson(prompt, TRIP_RESPONSE_SCHEMA),
         45_000,
       );
 
@@ -1078,14 +1135,7 @@ Return a single updated Day object in JSON with real Indian places, times, break
   let parsedDay: z.infer<typeof aiDaySchema>;
   try {
     const response = await callGeminiWithTimeout(
-      ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: singleDaySchema,
-        },
-      }),
+      ai.generateJson(prompt, singleDaySchema),
       35_000,
     );
     const jsonObj = extractAndParseGeminiJson(response.text ?? '');
@@ -1167,20 +1217,13 @@ Return JSON with "reply" (clear formatted helpful advice in plain text with bull
 
   try {
     const response = await callGeminiWithTimeout(
-      ai.models.generateContent({
-        model: GEMINI_MODEL,
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              reply: { type: Type.STRING },
-              suggestedActions: { type: Type.ARRAY, items: { type: Type.STRING } },
-            },
-            required: ['reply', 'suggestedActions'],
-          },
+      ai.generateJson(prompt, {
+        type: Type.OBJECT,
+        properties: {
+          reply: { type: Type.STRING },
+          suggestedActions: { type: Type.ARRAY, items: { type: Type.STRING } },
         },
+        required: ['reply', 'suggestedActions'],
       }),
       30_000,
     );
