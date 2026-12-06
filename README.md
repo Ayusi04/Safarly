@@ -1,99 +1,127 @@
-<div align="center">
+\<div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Pacifico&size=42&duration=3000&pause=1000&color=36B6A6&center=true&vCenter=true&width=700&lines=Safarly+%E2%9C%88%EF%B8%8F;Your+Journey%2C+Your+Story;Explore.+Discover.+Travel." />
+\<img src="[https://readme-typing-svg.demolab.com?font=Pacifico&size=48&duration=2500&pause=900&color=35B6A6&center=true&vCenter=true&width=750&height=70&lines=Hey%2C+Welcome+to+Safarly!+%E2%9C%88%EF%B8%8F;Your+Next+Adventure+Awaits!;Let](https://readme-typing-svg.demolab.com?font=Pacifico\&size=48\&duration=2500\&pause=900\&color=35B6A6\&center=true\&vCenter=true\&width=750\&height=70\&lines=Hey%2C+Welcome+to+Safarly!+%E2%9C%88%EF%B8%8F;Your+Next+Adventure+Awaits!;Let)'s+Explore+India+%F0%9F%8C%8D" />
 
-### 🌍 Your AI-Powered Travel Companion
+✦ ──────────────── 🧳 ──────────────── ✦
 
-*Discover India. Plan smarter. Travel better.*
+### 🌍 An AI-Powered Travel Companion
 
-<img src="https://img.shields.io/badge/AI--Powered-Travel%20Companion-20B2AA?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Focus-India-orange?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Status-Developing-blue?style=for-the-badge" />
+*Collect moments, not just destinations.*
 
-<br/>
+\<img src="[https://img.shields.io/badge/✈️-Travel%20Smarter-35B6A6?style=for-the-badge](https://img.shields.io/badge/✈️-Travel%20Smarter-35B6A6?style=for-the-badge)"/>
+\<img src="[https://img.shields.io/badge/🌿-Explore%20India-F4A261?style=for-the-badge](https://img.shields.io/badge/🌿-Explore%20India-F4A261?style=for-the-badge)"/>
+\<img src="[https://img.shields.io/badge/🤍-Made%20for%20Explorers-9B8AC4?style=for-the-badge](https://img.shields.io/badge/🤍-Made%20for%20Explorers-9B8AC4?style=for-the-badge)"/>
 
-<img src="https://media.giphy.com/media/1kTQV1zW9P4Q/giphy.gif" width="180" />
+\<br/>
 
-**✈️ Pack your bags. Your next adventure starts here!**
+\<img src="[https://media.giphy.com/media/1kTQV1zW9P4Q/giphy.gif](https://media.giphy.com/media/1kTQV1zW9P4Q/giphy.gif)" width="180"/>
 
-</div>
+`✈️ Boarding Pass: ADVENTURE`
+`📍 Destination: Somewhere Beautiful`
+`🎒 Luggage: Dreams & Curiosity`
 
----
+✧ ☁️ ✧ 🏔️ ✧ 🌴 ✧ 🗺️ ✧
 
-## 🧳 Welcome to Safarly
-
-Safarly is an AI-first travel companion designed to make exploring India easier, smarter and more accessible.
-
-Whether you're a first-time traveller or an experienced explorer, Safarly helps you discover destinations and plan memorable journeys without the usual planning chaos.
-
-## 🎒 What's Inside?
-
-| Feature | Description |
-|---|---|
-| 🗺️ Explore Destinations | Discover interesting places across India. |
-| 🤖 AI Trip Planner | Generate personalized travel itineraries. |
-| 💰 Budget-Friendly Trips | Plan according to your budget. |
-| 📍 Location Discovery | Explore attractions and nearby places. |
-| 🎨 Travel Styles | Discover destinations based on your interests. |
-| 🧭 Journey Guidance | Get transportation and travel suggestions. |
-| 🎒 Travel Essentials | Know what to carry for your trip. |
+\</div>
 
 ---
 
-## 🌄 The Safarly Experience
+\<div align="center">
 
-<div align="center">
+## ✏️ A Little About Safarly
 
-**DISCOVER → PLAN → PACK → EXPLORE**
+\</div>
 
-🌴 &nbsp; 🏔️ &nbsp; 🏕️ &nbsp; 🏖️ &nbsp; 🛤️
+Imagine opening a travel journal, except this one helps you plan your next adventure!
 
-*Every destination has a story. Go find yours.*
+**Safarly** is an AI-first travel companion focused on making travel across India easier, smarter and more accessible.
 
-</div>
+From discovering beautiful destinations to creating personalized itineraries, Safarly brings travel inspiration and planning together.
 
----
-
-## 🛠️ Tech Stack
-
-- ⚛️ React
-- 🟦 TypeScript
-- 🎨 Tailwind CSS
-- 🔥 Firebase
-- 🟢 Node.js
-- 🚀 Vercel
-- 🤖 AI Integration
+```
+       .  ✦       ☁️
+    ✈️  ────────────────➤
+           INDIA
+       🏔️     🌴
+    .      📍       ✧
+```
 
 ---
 
-## 🖥️ Live Project
+\<div align="center">
 
-<div align="center">
+## 🎒 What's Inside Your Travel Bag?
 
-<a href="https://safarly-zenz.vercel.app/">
+*Little tools for big adventures.*
 
-<img src="https://img.shields.io/badge/EXPLORE%20SAFARLY-Visit%20Website-20B2AA?style=for-the-badge&logo=vercel&logoColor=white" />
+\</div>
 
-</a>
-
-</div>
+| 🎀 Travel Goodie         | ✨ What it does                                 |
+| ------------------------ | ---------------------------------------------- |
+| 🗺️ Destination Explorer | Discover interesting places across India.      |
+| 🤖 AI Trip Planner       | Generate personalized travel itineraries.      |
+| 💸 Budget Buddy          | Plan trips around your budget.                 |
+| 📍 Location Discovery    | Find attractions and explore places.           |
+| 🌈 Travel Styles         | Discover destinations based on your interests. |
+| 🧭 Journey Guide         | Get transportation and travel guidance.        |
+| 🎒 Packing Companion     | Know what to carry for your journey.           |
 
 ---
 
-## 🧭 Our Vision
+\<div align="center">
 
-To make travel planning less complicated and exploration more accessible by bringing AI-powered assistance, destination discovery and personalized travel planning together.
+## 🗺️ Your Adventure Map
+
+\</div>
+
+```text
+          ☁️             ☁️
+                  ✈️
+     🏔️                         🌴
+
+       ① DISCOVER
+              ↓
+       ② CHOOSE YOUR DESTINATION
+              ↓
+       ③ PLAN WITH AI
+              ↓
+       ④ PACK YOUR BAGS
+              ↓
+       ⑤ MAKE MEMORIES!
+
+      📍 Your next stop awaits...
+```
 
 ---
 
-## 🌻 Made With Curiosity & Wanderlust
+\<div align="center">
 
-<div align="center">
+## 🎨 Behind the Journey
 
-🌍 ✈️ 🧳 🏔️ 🌴
+*Some technology makes the magic happen.*
 
-**Safarly — Don't just travel. Discover.**
+⚛️ React  ·  🟦 TypeScript  ·  🎨 Tailwind CSS
 
-*Built with ❤️ and a passion for exploring.*
+🔥 Firebase  ·  🟢 Node.js  ·  🚀 Vercel  ·  🤖 AI
 
-</div>
+---
+
+## 📸 A Postcard From Safarly
+
+\<img src="[https://readme-typing-svg.demolab.com?font=Comic+Neue&size=25&duration=3000&pause=1000&color=E6A15C&center=true&vCenter=true&width=600&lines=Dear+Explorer%2C;The+world+is+full+of+beautiful+places.;Go+find+your+own+little+corner+of+magic](https://readme-typing-svg.demolab.com?font=Comic+Neue\&size=25\&duration=3000\&pause=1000\&color=E6A15C\&center=true\&vCenter=true\&width=600\&lines=Dear+Explorer%2C;The+world+is+full+of+beautiful+places.;Go+find+your+own+little+corner+of+magic)!" />
+
+\<br/>
+
+\<a href="[https://safarly-zenz.vercel.app/](https://safarly-zenz.vercel.app/)"> \<img src="[https://img.shields.io/badge/🎟️%20OPEN%20YOUR%20NEXT%20ADVENTURE-35B6A6?style=for-the-badge&logoColor=white](https://img.shields.io/badge/🎟️%20OPEN%20YOUR%20NEXT%20ADVENTURE-35B6A6?style=for-the-badge\&logoColor=white)"/> \</a>
+
+---
+
+### 🌻 A Few More Miles, A Million More Memories.
+
+☁️ ── ✈️ ── 🏔️ ── 📸 ── 🌴 ── 🧳
+
+**SAFARLY**
+
+*Made with curiosity, creativity & a little wanderlust.*
+
+\</div>
